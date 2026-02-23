@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birthday Intro</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f8cdda, #fbd3e9);
+    }
+
+    .card {
+      width: 360px;
+      max-width: 90%;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+
+    .browser-bar {
+      background: #f3f3f3;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .red { background: #ff5f57; }
+    .yellow { background: #ffbd2e; }
+    .green { background: #28c840; }
+
+    .url {
+      margin-left: auto;
+      margin-right: auto;
+      color: #555;
+      font-size: 13px;
+    }
+
+    .screen {
+      display: none;
+      padding: 30px 20px;
+      min-height: 380px;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #c2185b;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    button {
+      border: none;
+      background: #d81b60;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ad1457;
+    }
+
+    /* Lights screen */
+    .lights {
+      background: #1a1a2e;
+      color: white;
+    }
+
+    .stars {
+      font-size: 22px;
+      margin: 20px 0;
+      animation: twinkle 1.5s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.5; }
+      to { opacity: 1; }
+    }
+
+    /* Balloons */
+    .balloons {
+      font-size: 40px;
+      margin: 20px 0;
+      animation: float 2s infinite ease-in-out alternate;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    /* Cake */
+    .cake {
+      font-size: 80px;
+      margin: 20px 0;
+      cursor: pointer;
+    }
+
+    .footer-msg {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="browser-bar">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+      <div class="url">birthday-intro.app</div>
+    </div>
+
+    <!-- Screen 1 -->
+    <div class="screen active" id="screen1">
+      <h1>Hey Love! 💖</h1>
+      <p>Do you want to see what I made for you?</p>
+      <button onclick="nextScreen(2)">Yes 😍</button>
+    </div>
+
+    <!-- Screen 2 -->
+    <div class="screen lights" id="screen2">
+      <h1 style="color:white;">Lights On ✨</h1>
+      <div class="stars">⭐ ✨ ⭐ ✨ ⭐</div>
+      <p style="color:#ddd;">Let’s brighten your special day</p>
+      <button onclick="nextScreen(3)">Continue</button>
+    </div>
+
+    <!-- Screen 3 -->
+    <div class="screen" id="screen3">
+      <h1>Fly the Balloons 🎈</h1>
+      <div class="balloons">🎈 🎈 🎈</div>
+      <p>Because today is all about you!</p>
+      <button onclick="nextScreen(4)">Next</button>
+    </div>
+
+    <!-- Screen 4 -->
+    <div class="screen" id="screen4">
+      <h1>Cake Time 🎂</h1>
+      <div class="cake" onclick="cutCake()">🎂</div>
+      <p id="cakeText">Tap the cake to cut it!</p>
+      <div class="footer-msg">Happy Birthday ❤️</div>
+    </div>
+  </div>
+
+  <script>
+    function nextScreen(num) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen" + num).classList.add("active");
+    }
+
+    function cutCake() {
+      const cake = document.querySelector(".cake");
+      const text = document.getElementById("cakeText");
+
+      cake.textContent = "🍰";
+      text.textContent = "Wish made! ✨";
+    }
+  </script>
+</body>
+</html>
